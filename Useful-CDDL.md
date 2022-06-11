@@ -56,7 +56,7 @@ A shorter snippet with similar semantics is:
    ...
 ``` 
 
-Obviously, this does not define a rule `tag-id` or `tag-version`, but it associates the number 0 with the label `tag-id` in a way that tools can access this association.
+Obviously, this does not define a rule `tag-id` or `tag-version` that could be used in other places in the specification, but it associates the number 0 with the label `tag-id` in a way that tools can access this association.
 
 ## JC<J, C>
 
