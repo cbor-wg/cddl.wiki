@@ -2,9 +2,9 @@ This wiki page collects useful CDDL snippets that could turn into CDDL idioms.
 
 ## one-or-more<T>
 
-``` 
-one-or-more<T> = T / [ 2* T ]
-``` 
+```
+   one-or-more<T> = T / [ 2* T ]
+```
 
 (From draft-ietf-sacm-coswid-21.txt.)
 
@@ -13,8 +13,8 @@ Note that this only works really well if T cannot be an array; while it may be p
 
 ## non-empty<M>
 
-``` 
-non-empty<M> = (M) .and ({ + any => any })
+```
+   non-empty<M> = (M) .and ({ + any => any })
 ```
 
 (From RFC 9115.)
@@ -23,10 +23,10 @@ This describes a map that has at least one entry.
 It can be used with M being a CDDL rule name, or directly in a map definition:
 
 ```
-problem-details = non-empty<{
-  ? &(title: -1) => oltext
-  ? &(detail: -2) => oltext
-}>
+   problem-details = non-empty<{
+     ? &(title: -1) => oltext
+     ? &(detail: -2) => oltext
+   }>
 ```
 
 (Note that this example from draft-ietf-core-problem-details-04.txt also uses the named-number idiom, below.)
@@ -35,7 +35,7 @@ problem-details = non-empty<{
 
 Many CDDL specifications use numbered labels, as in:
 
-``` 
+```
    concise-swid-tag = {
      tag-id => text / bstr .size 16,
      tag-version => integer,
@@ -43,26 +43,26 @@ Many CDDL specifications use numbered labels, as in:
 
    tag-id = 0
    software-name = 1
-``` 
+```
 
 (Example extracted from draft-ietf-sacm-coswid-21.txt.)
 
 A shorter snippet with similar semantics is:
 
-``` 
+```
    concise-swid-tag = {
      &(tag-id: 0) => text / bstr .size 16,
      &(tag-version: 1) => integer,
    ...
-``` 
+```
 
 Obviously, this does not define a rule `tag-id` or `tag-version` that could be used in other places in the specification, but it associates the number 0 with the label `tag-id` in a way that tools can access this association.
 
 ## JC<J, C>
 
-``` 
+```
    JC<J,C> = J .feature "json" / C .feature "cbor"
-``` 
+```
 
 (From RFC 9165.)
 
@@ -82,7 +82,7 @@ A snippet that may also be useful for a combined JSON and CBOR model:
 ```
    base64-string = tstr  ; add regex or ABNF for base64url without padding as needed
    binary-value = JC<base64-string, bstr>
-``` 
+```
 
 When some parts of the mode are available only for JSON or only for CBOR, the definition of JC can be expanded to include CBOR-ONLY and JSON-ONLY rules:
 
@@ -93,4 +93,5 @@ When some parts of the mode are available only for JSON or only for CBOR, the de
 ```
 
 (From draft-ietf-rats-uccs-02.txt.
-Note that versions of the cddl tool before 0.8.29 do not process this correctly; please upgrade.)
+Note that versions of the cddl tool before 0.8.29 do not process this
+correctly; please upgrade to get the bug fix.)
