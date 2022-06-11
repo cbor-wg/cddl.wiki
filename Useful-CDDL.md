@@ -84,3 +84,13 @@ A snippet that may also be useful for a combined JSON and CBOR model:
    binary-value = JC<base64-string, bstr>
 ``` 
 
+When some parts of the mode are available only for JSON or only for CBOR, the definition of JC can be expanded to include CBOR-ONLY and JSON-ONLY rules:
+
+```
+   JSON-ONLY<J> = J .feature "json"
+   CBOR-ONLY<C> = C .feature "cbor"
+   JC<J,C> = JSON-ONLY<J> / CBOR-ONLY<C>
+```
+
+(From draft-ietf-rats-uccs-02.txt.
+Note that versions of the cddl tool before 0.8.29 do not process this correctly; please upgrade.)
