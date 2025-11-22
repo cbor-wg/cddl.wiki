@@ -133,11 +133,11 @@ int16 = -0x8000 .. 0x7FFF
 int32 = -0x80000000 .. 0x7FFFFFFF
 int64 = -0x8000000000000000 .. 0x7FFFFFFFFFFFFFFF
 
-; JavaScript integer subset of numeric platform type:
-; note that this is sign/magitude (smint), not two's complement
+; JavaScript contiguous integer subset of numeric platform type:
+; note that this is sign/magitude (smint), not two's complement,
 ; so, unlike C, the numbers are symmetric around zero
 
-smint53 = -0x1FFFFFFFFFFFFF..0x1FFFFFFFFFFFFF
+smint53 = -0x1FFFFFFFFFFFFF .. 0x1FFFFFFFFFFFFF
 
 ; Floating point (binary64 and binary32/16): exclude non-finites
 
