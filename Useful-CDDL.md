@@ -92,6 +92,6 @@ When some parts of the mode are available only for JSON or only for CBOR, the de
    JC<J,C> = JSON-ONLY<J> / CBOR-ONLY<C>
 ```
 
-(From draft-ietf-rats-uccs-02.txt.
-Note that versions of the cddl tool before 0.8.29 do not process this
+(From Figure 1 of RFC 9781, UCCS.
+Note that versions of the cddl tool before 0.8.29 (May 2022) did not process this
 correctly; please upgrade to get the bug fix.)
