@@ -109,4 +109,55 @@ Import as:
 ;# import JC from rfc9781
 ```
 
+## number ranges
 
+Not all applications need the full numeric ranges that CBOR offers for
+integer numbers and for floating point values.
+The following definitions can be copied to application protocol
+definitions in order to align with the ranges of commonly used
+platform types:
+
+```
+; C language unsigned integer platform types
+
+uint8  = 0 .. 0xFF
+uint16 = 0 .. 0xFFFF
+uint32 = 0 .. 0xFFFFFFFF
+uint64 = 0 .. 0xFFFFFFFFFFFFFFFF ; same as uint
+
+; C language signed integer platform types
+; note that the two's complement assumption used here is now standard C
+
+int8  = -0x80 .. 0x7F
+int16 = -0x8000 .. 0x7FFF
+int32 = -0x80000000 .. 0x7FFFFFFF
+int64 = -0x8000000000000000 .. 0x7FFFFFFFFFFFFFFF
+
+; JavaScript integer subset of numeric platform type:
+; note that this is sign/magitude (smint), not two's complement
+; so, unlike C, the numbers are symmetric around zero
+
+smint53 = -0x1FFFFFFFFFFFFF..0x1FFFFFFFFFFFFF
+
+; Floating point (binary64 and binary32/16): exclude non-finites
+
+float-finite = float64-finite
+float64-finite = f64-lowest .. f64-max
+float32-finite = float32 .and float-finite
+float16-finite = float16 .and float-finite
+
+; Floating point ranges/precision of finites
+
+f64-lowest = -0x1.fffffffffffffp+1023; approx. -1.7976931348623157e+308
+f64-min = 0x1.0p-1074 ; approx. 5e-324
+f64-max = 0x1.fffffffffffffp1023; approx. 1.7976931348623157e+308
+
+f32-lowest = -0x1.fffffep127 ; approx. -3.4028234663852886e+38
+f32-min = 0x1.0p-149 ; approx. 1.401298464324817e-45
+f32-max = 0x1.fffffep127 ; approx. 3.4028234663852886e+38
+
+f16-lowest = -0x1.ffcp15 ; -65504.0
+f16-min = 0x1.0p-24 ; approx. 5.960464477539063e-08
+f16-max = 0x1.ffcp15 ; 65504.0
+
+```
