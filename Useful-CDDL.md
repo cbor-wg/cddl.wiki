@@ -64,7 +64,7 @@ Obviously, this does not define a rule `tag-id` or `tag-version` that could be u
    JC<J,C> = J .feature "json" / C .feature "cbor"
 ```
 
-(From RFC 9165.)
+(In this form: From RFC 9165.  See below.)
 
 This marks the branches of a choice with feature `json` and feature `cbor`.
 Tools may be able to apply the right subset to a JSON and a CBOR file, for instance to use numeric labels in CBOR and string labels (which are the only ones available) in JSON:
@@ -92,6 +92,13 @@ When some parts of the mode are available only for JSON or only for CBOR, the de
    JC<J,C> = JSON-ONLY<J> / CBOR-ONLY<C>
 ```
 
-(From Figure 1 of RFC 9781, UCCS.
-Note that versions of the cddl tool before 0.8.29 (May 2022) did not process this
+From Figure 1 of RFC 9781, UCCS.
+(Note that versions of the cddl tool before 0.8.29 (May 2022) did not process this
 correctly; please upgrade to get the bug fix.)
+Import as:
+
+```
+;# import JC from rfc9781
+```
+
+
