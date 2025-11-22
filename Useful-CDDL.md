@@ -6,19 +6,21 @@ This wiki page collects useful CDDL snippets that could turn into CDDL idioms.
    one-or-more<T> = T / [ 2* T ]
 ```
 
-(From draft-ietf-sacm-coswid-21.txt.)
-
 This describes a type that can be a single T or two or more T items in an array.
 Note that this only works really well if T cannot be an array; while it may be possible to distinguish the cases if T cannot be an array of T-like items, this requires additional implementation effort.
+
+From RFC9393; import as:
+
+```
+;# import one-or-more from rfc9393
+```
+
 
 ## non-empty<M>
 
 ```
    non-empty<M> = (M) .and ({ + any => any })
 ```
-
-(From RFC 9115.)
-
 This describes a map that has at least one entry.
 It can be used with M being a CDDL rule name, or directly in a map definition:
 
@@ -29,7 +31,13 @@ It can be used with M being a CDDL rule name, or directly in a map definition:
    }>
 ```
 
-(Note that this example from draft-ietf-core-problem-details-04.txt also uses the named-number idiom, below.)
+(Note that this example from RFC 9290 also uses the named-number idiom, below.)
+
+From RFC9115; import as:
+
+```
+;# import non-empty from rfc9115
+```
 
 ## named numbers
 
