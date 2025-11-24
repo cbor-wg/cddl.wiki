@@ -118,14 +118,14 @@ definitions in order to align with the ranges of commonly used
 platform types:
 
 ```
-; C language unsigned integer platform types
+; Native CPU unsigned integer platform types (e.g., C, Rust, ...)
 
 uint8  = 0 .. 0xFF
 uint16 = 0 .. 0xFFFF
 uint32 = 0 .. 0xFFFFFFFF
-uint64 = 0 .. 0xFFFFFFFFFFFFFFFF ; same as uint
+uint64 = 0 .. 0xFFFFFFFFFFFFFFFF ; same as uint in CDDL
 
-; C language signed integer platform types
+; Native CPU signed integer platform types (e.g., C, Rust, ...)
 ; note that the two's complement assumption used here is now standard C
 
 int8  = -0x80 .. 0x7F
