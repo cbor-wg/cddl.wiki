@@ -118,20 +118,35 @@ definitions in order to align with the ranges of commonly used
 platform types:
 
 ```
-; Native CPU unsigned integer platform types (e.g., C, Rust, ...)
+; Native CPU unsigned integer platform types
+;  Names inspired by C; Rust is u8, u16, ... u128.
 
 uint8  = 0 .. 0xFF
 uint16 = 0 .. 0xFFFF
 uint32 = 0 .. 0xFFFFFFFF
 uint64 = 0 .. 0xFFFFFFFFFFFFFFFF ; same as uint in CDDL
+; ranges needing tag 2 as well as mt 0:
+uint128 = 0 .. 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+; In Appendix D of RFC 8610:
+; unsigned = uint / biguint
 
-; Native CPU signed integer platform types (e.g., C, Rust, ...)
-; note that the two's complement assumption used here is now standard C
+
+; Native CPU signed integer platform types
+;  Names inspired by C; Rust is i8, i16, ... i128.
+;  Note that the two's complement assumption used here
+;    was pretty much universally true already and is now
+;    explicitly part of the C23 standard (ISO/IEC 9899:2023)
 
 int8  = -0x80 .. 0x7F
 int16 = -0x8000 .. 0x7FFF
 int32 = -0x80000000 .. 0x7FFFFFFF
 int64 = -0x8000000000000000 .. 0x7FFFFFFFFFFFFFFF
+; ranges needing tag 2/3 as well as mt 0/1:
+int128 = -0x80000000000000000000000000000000 ..
+          0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+; In Appendix D of RFC 8610:
+; integer = int / bigint
+
 
 ; JavaScript contiguous integer subset of numeric platform type:
 ; note that this is sign/magitude (smint), not two's complement,
