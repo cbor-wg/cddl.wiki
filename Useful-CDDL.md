@@ -163,7 +163,7 @@ float16-finite = float16 .and float-finite
 
 ; Floating point ranges/precision of finites
 
-f64-lowest = -0x1.fffffffffffffp+1023; approx. -1.7976931348623157e+308
+f64-lowest = -0x1.fffffffffffffp1023; approx. -1.7976931348623157e+308
 f64-min = 0x1.0p-1074 ; approx. 5e-324
 f64-max = 0x1.fffffffffffffp1023; approx. 1.7976931348623157e+308
 
