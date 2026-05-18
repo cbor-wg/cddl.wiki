@@ -109,6 +109,20 @@ Import as:
 ;# import JC from rfc9781
 ```
 
+## JSON value
+
+```
+json-value = null / bool / number / text
+           / [* json-value]
+           / { * text => json-value }
+```
+
+If more precision is needed, use instead of `number`:
+
+```
+json-number = int / float-finite
+```
+
 ## number ranges
 
 Not all applications need the full numeric ranges that CBOR offers for
