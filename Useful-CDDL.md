@@ -190,3 +190,22 @@ f16-min = 0x1.0p-24 ; approx. 5.960464477539063e-08
 f16-max = 0x1.ffcp15 ; 65504.0
 
 ```
+
+## itext: potentially language-tagged text
+
+[RFC 9290](https://www.rfc-editor.org/info/rfc9290/) defines a Tag 38
+for text with [BCP 47](https://www.rfc-editor.org/info/bcp47/)
+language tags, proposing to use this CDDL:
+
+```
+   tag38 = #6.38([tag38-ltag, text, ?tag38-direction])
+   tag38-ltag = text .regexp "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*"
+   tag38-direction = &(ltr: false, rtl: true, auto: null)
+```
+
+Since not all text always needs a language tag, that is best combined
+with unadorned `text` in a type choice:
+
+```
+   itext = text / tag38
+```
